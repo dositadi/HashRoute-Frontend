@@ -1,0 +1,11 @@
+/*
+ * Nohemi is NOT in the repo (license: "Please Do Not Redistribute").
+ * Download it from Gumroad and put Nohemi-VF.woff2 in apps/web/public/fonts/.
+ * Until then, the system sans fallback in --font-sans is used.
+ */
+@font-face {
+  font-family: "Nohemi";
+  src: url("/fonts/Nohemi-VF.woff2") format("woff2-variations");
+  font-weight: 100 900;
+  font-display: swap;
+}

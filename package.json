@@ -1,0 +1,29 @@
+{
+  "name": "hashroute-frontend",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "engines": {
+    "node": ">=20.19"
+  },
+  "scripts": {
+    "dev": "npm run dev -w @hashroute/web",
+    "build": "npm run build -w @hashroute/web",
+    "typecheck": "npm run typecheck --workspaces",
+    "lint": "biome check .",
+    "format": "biome check --write .",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "e2e": "npm run e2e -w @hashroute/web"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.9",
+    "@types/node": "^26.6.10",
+    "msw": "^3.0.7",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
+}

@@ -1,0 +1,29 @@
+import type { QueryClient } from "@tanstack/react-query";
+import { createRouter } from "@tanstack/react-router";
+import type { AuthUseCases } from "@/modules/auth";
+import { routeTree } from "@/routeTree.gen";
+import { RouteError } from "./RouteError";
+
+export type RouterContext = {
+  queryClient: QueryClient;
+  auth: AuthUseCases;
+};
+
+export function createAppRouter(context: RouterContext) {
+  return createRouter({
+    routeTree,
+    context,
+    defaultPreload: "intent",
+    // Loaders read from TanStack Query's cache, so the router's own cache is not needed.
+    defaultPreloadStaleTime: 0,
+    defaultErrorComponent: RouteError,
+    scrollRestoration: true,
+  });
+}
+
+// Registers the router type so <Link>, useNavigate and useSearch are fully typed.
+declare module "@tanstack/react-router" {
+  interface Register {
+    router: ReturnType<typeof createAppRouter>;
+  }
+}

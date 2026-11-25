@@ -1,0 +1,19 @@
+node_modules/
+dist/
+coverage/
+*.tsbuildinfo
+.env
+.env.local
+.env.*.local
+
+# Nohemi: "Please Do Not Redistribute". Download from Gumroad into this folder.
+apps/web/public/fonts/*
+!apps/web/public/fonts/.gitkeep
+
+# Playwright
+apps/web/test-results/
+apps/web/playwright-report/
+apps/web/blob-report/
+
+# Playwright MCP scratch output
+.playwright-mcp/

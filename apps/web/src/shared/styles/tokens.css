@@ -1,0 +1,109 @@
+/*
+ * HashRoute design tokens. The ONLY place raw color values exist.
+ * Source: vault "HashRoute Design System" (tokens.json export, 2026-11-25).
+ * Light is the default; dark applies via [data-theme="dark"] or, with no manual choice, the OS setting.
+ */
+:root {
+  --canvas: #fafafa;
+  --sunken: #ededed;
+  --surface: #ffffff;
+  --raised: #ffffff;
+  --stroke: #eae7e7;
+  --ink: #0a0810;
+  --ink-2: #2a2a2f;
+  --muted: #4e4e4e;
+  --primary: #6e56ff;
+  --primary-hover: #5028c0;
+  --primary-glow: #644aff;
+  --primary-edge: #6952f3;
+  --on-primary: #ffffff;
+  --accent-text: #6e56ff;
+  --selected: #ece2ff;
+  --on-selected: #5028c0;
+  --focus-ring: #6e56ff;
+  --focus-halo: #e6dafa;
+  --segment-track: rgba(115, 80, 255, 0.1);
+  --active-bg: #e0fafa;
+  --active-fg: #43736b;
+  --active-mark: #06b1a0;
+  --danger-bg: #ffe6dd;
+  --danger-fg: #7a463b;
+  --danger-fill: #ff6e4f;
+  --attention-bg: #fef0d7;
+  --attention-fg: #7a4b3b;
+  --attention-fill: #fcbb2f;
+  --ink-fixed: #0a0810;
+  --highlight-marker: #fede9b;
+  --panel-violet: #6e56ff;
+  --panel-coral: #ff6e4f;
+  --panel-teal: #06b1a0;
+  --shadow-float-color: rgba(10, 8, 16, 0.04);
+  --shadow-card-color: rgba(10, 8, 16, 0.06);
+
+  /* Illustration only (EdgeCollage). Follows the Cover: violet + lavender + ink blocks, small teal/coral signals. */
+  --art-violet: #6e56ff;
+  --art-violet-deep: #5028c0;
+  --art-lavender: #b094ff;
+  --art-mist: #ece2ff;
+  --art-ink: #0a0810;
+  --art-paper: #ededed;
+}
+
+/* Keep both dark blocks identical. */
+[data-theme="dark"] {
+  --canvas: #0a0810;
+  --sunken: #07060b;
+  --surface: #16131f;
+  --raised: #1f1b2b;
+  --stroke: #2c2738;
+  --ink: #f4f2f8;
+  --ink-2: #d9d6e0;
+  --muted: #a19fab;
+  --accent-text: #b094ff;
+  --selected: #231a45;
+  --on-selected: #c9b8ff;
+  --focus-ring: #b094ff;
+  --focus-halo: #3a2d6b;
+  --segment-track: rgba(176, 148, 255, 0.14);
+  --active-bg: #0d2a28;
+  --active-fg: #80e1d9;
+  --danger-bg: #2e1610;
+  --danger-fg: #ffb0a3;
+  --attention-bg: #2d2210;
+  --attention-fg: #fede9b;
+  --shadow-card-color: transparent;
+  --art-lavender: #4d3a70;
+  --art-mist: #231a45;
+  --art-ink: #2c2738;
+  --art-paper: #16131f;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --canvas: #0a0810;
+    --sunken: #07060b;
+    --surface: #16131f;
+    --raised: #1f1b2b;
+    --stroke: #2c2738;
+    --ink: #f4f2f8;
+    --ink-2: #d9d6e0;
+    --muted: #a19fab;
+    --accent-text: #b094ff;
+    --selected: #231a45;
+    --on-selected: #c9b8ff;
+    --focus-ring: #b094ff;
+    --focus-halo: #3a2d6b;
+    --segment-track: rgba(176, 148, 255, 0.14);
+    --active-bg: #0d2a28;
+    --active-fg: #80e1d9;
+    --danger-bg: #2e1610;
+    --danger-fg: #ffb0a3;
+    --attention-bg: #2d2210;
+    --attention-fg: #fede9b;
+    --shadow-card-color: transparent;
+    --art-lavender: #4d3a70;
+    --art-mist: #231a45;
+    --art-ink: #2c2738;
+    --art-paper: #16131f;
+  }
+}

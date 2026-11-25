@@ -1,0 +1,13 @@
+{
+  "name": "@hashroute/api",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Framework-free TypeScript SDK for the HashRoute API",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json"
+  }
+}

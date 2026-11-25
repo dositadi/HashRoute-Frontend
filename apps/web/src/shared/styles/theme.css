@@ -1,0 +1,146 @@
+/*
+ * Tailwind 4 theme: maps tokens to utilities (bg-canvas, text-muted, rounded-card, text-h1...).
+ * Default Tailwind colors are removed, so `bg-blue-500` doesn't exist. Use a semantic token.
+ */
+@theme inline {
+  --color-*: initial;
+  --color-canvas: var(--canvas);
+  --color-sunken: var(--sunken);
+  --color-surface: var(--surface);
+  --color-raised: var(--raised);
+  --color-stroke: var(--stroke);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-muted: var(--muted);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-glow: var(--primary-glow);
+  --color-primary-edge: var(--primary-edge);
+  --color-on-primary: var(--on-primary);
+  --color-accent-text: var(--accent-text);
+  --color-selected: var(--selected);
+  --color-on-selected: var(--on-selected);
+  --color-focus-ring: var(--focus-ring);
+  --color-focus-halo: var(--focus-halo);
+  --color-segment-track: var(--segment-track);
+  --color-active-bg: var(--active-bg);
+  --color-active-fg: var(--active-fg);
+  --color-active-mark: var(--active-mark);
+  --color-danger-bg: var(--danger-bg);
+  --color-danger-fg: var(--danger-fg);
+  --color-danger-fill: var(--danger-fill);
+  --color-attention-bg: var(--attention-bg);
+  --color-attention-fg: var(--attention-fg);
+  --color-attention-fill: var(--attention-fill);
+  --color-ink-fixed: var(--ink-fixed);
+  --color-highlight-marker: var(--highlight-marker);
+  --color-panel-violet: var(--panel-violet);
+  --color-panel-coral: var(--panel-coral);
+  --color-panel-teal: var(--panel-teal);
+  --color-art-violet: var(--art-violet);
+  --color-art-violet-deep: var(--art-violet-deep);
+  --color-art-lavender: var(--art-lavender);
+  --color-art-mist: var(--art-mist);
+  --color-art-ink: var(--art-ink);
+  --color-art-paper: var(--art-paper);
+  --color-transparent: transparent;
+  --color-current: currentColor;
+
+  --shadow-*: initial;
+  --shadow-float: 0 4px 16px var(--shadow-float-color);
+  /* Auth card only. Dark theme sets the color to transparent: surface vs canvas separates it there. */
+  --shadow-card: 0 12px 48px var(--shadow-card-color);
+}
+
+@theme {
+  /* 4px spacing base: p-1 = 4px, p-6 = 24px, p-24 = 96px (matches space-* tokens). */
+  --spacing: 0.25rem;
+
+  --font-sans: "Nohemi", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+
+  --radius-*: initial;
+  --radius-tick: 6px; /* checkboxes */
+  --radius-control: 10px;
+  --radius-card: 16px;
+  --radius-panel: 24px;
+  --radius-sheet: 40px;
+  --radius-pill: 9999px;
+
+  /* max-w-page and max-w-measure. Not "max": Tailwind already uses max-w-max for max-content. */
+  --container-page: 1200px;
+  --container-measure: 68ch;
+  --container-auth: 27.5rem; /* 440px auth card */
+
+  --breakpoint-*: initial;
+  --breakpoint-sm: 30rem; /* 480 */
+  --breakpoint-md: 48rem; /* 768 */
+  --breakpoint-lg: 62rem; /* 992 */
+  --breakpoint-xl: 80rem; /* 1280 */
+
+  --ease-hr: cubic-bezier(0.445, 0.05, 0.55, 0.95);
+
+  /* Field errors fade in over 100ms. No shake (Web Frontend Rules §7). */
+  --animate-fade-in: fade-in 100ms var(--ease-hr);
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  --text-*: initial;
+  --text-display: clamp(2.75rem, 1.9rem + 3.6vw, 5rem);
+  --text-display--line-height: 1;
+  --text-display--letter-spacing: -0.035em;
+  --text-display--font-weight: 500;
+  --text-h1: clamp(2rem, 1.6rem + 1.6vw, 2.75rem);
+  --text-h1--line-height: 1.08;
+  --text-h1--letter-spacing: -0.025em;
+  --text-h1--font-weight: 500;
+  --text-h2: 1.75rem;
+  --text-h2--line-height: 1.15;
+  --text-h2--letter-spacing: -0.02em;
+  --text-h2--font-weight: 500;
+  --text-h3: 1.25rem;
+  --text-h3--line-height: 1.25;
+  --text-h3--letter-spacing: -0.01em;
+  --text-h3--font-weight: 600;
+  --text-body-lg: 1.125rem;
+  --text-body-lg--line-height: 1.5;
+  --text-body: 1rem;
+  --text-body--line-height: 1.55;
+  --text-label: 0.9375rem;
+  --text-label--line-height: 1.3;
+  --text-label--font-weight: 500;
+  --text-small: 0.875rem;
+  --text-small--line-height: 1.45;
+  --text-micro: 0.75rem;
+  --text-micro--line-height: 1.3;
+  --text-micro--letter-spacing: 0.06em;
+  --text-micro--font-weight: 600;
+  --text-numeral: clamp(2.5rem, 2rem + 2vw, 3.5rem);
+  --text-numeral--line-height: 1;
+  --text-numeral--letter-spacing: -0.03em;
+  --text-numeral--font-weight: 400;
+  --text-code-lg: 1.5rem;
+  --text-code-lg--line-height: 1.2;
+  --text-code-lg--font-weight: 500;
+  --text-code: 0.9375rem;
+  --text-code--line-height: 1.3;
+  --text-code--font-weight: 500;
+}
+
+/* `dark:` follows the manual choice, or the OS setting when there is none. */
+@custom-variant dark {
+  &:where([data-theme="dark"], [data-theme="dark"] *) {
+    @slot;
+  }
+  @media (prefers-color-scheme: dark) {
+    &:where(:root:not([data-theme="light"]), :root:not([data-theme="light"]) *) {
+      @slot;
+    }
+  }
+}

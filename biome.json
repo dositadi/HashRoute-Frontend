@@ -1,0 +1,458 @@
+{
+  "$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
+  "vcs": {
+    "enabled": true,
+    "clientKind": "git",
+    "useIgnoreFile": true
+  },
+  "files": {
+    "includes": ["**", "!**/routeTree.gen.ts"]
+  },
+  "formatter": {
+    "enabled": true,
+    "indentStyle": "space",
+    "indentWidth": 2,
+    "lineWidth": 110
+  },
+  "javascript": {
+    "formatter": {
+      "quoteStyle": "double",
+      "semicolons": "always",
+      "trailingCommas": "all"
+    }
+  },
+  "css": {
+    "parser": {
+      "tailwindDirectives": true
+    }
+  },
+  "assist": {
+    "actions": {
+      "source": {
+        "organizeImports": "on"
+      }
+    }
+  },
+  "linter": {
+    "enabled": true,
+    "rules": {
+      "preset": "recommended"
+    }
+  },
+  "overrides": [
+    {
+      "includes": ["apps/web/src/modules/*/domain/**"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": [
+                      "react",
+                      "react-dom",
+                      "react-dom/*",
+                      "@tanstack/*",
+                      "radix-ui",
+                      "motion",
+                      "motion/*",
+                      "sonner",
+                      "react-hook-form",
+                      "@hookform/*",
+                      "@phosphor-icons/*",
+                      "@hashroute/api"
+                    ],
+                    "message": "The domain layer is plain TypeScript: no React, no UI libraries, no HTTP SDK."
+                  },
+                  {
+                    "group": [
+                      "**/application",
+                      "**/application/**",
+                      "**/infrastructure",
+                      "**/infrastructure/**",
+                      "**/presentation",
+                      "**/presentation/**"
+                    ],
+                    "message": "The domain depends on nothing above it."
+                  },
+                  {
+                    "group": [
+                      "@/app",
+                      "@/app/**",
+                      "@/routes/**",
+                      "@/shared/ui/**",
+                      "@/shared/lib/**",
+                      "@/modules",
+                      "@/modules/**"
+                    ],
+                    "message": "The domain may only import the shared kernel (@/shared/kernel)."
+                  }
+                ]
+              }
+            },
+            "noRestrictedGlobals": {
+              "level": "error",
+              "options": {
+                "deniedGlobals": {
+                  "fetch": "Domain and application code is pure. HTTP lives in infrastructure, through @hashroute/api.",
+                  "localStorage": "Storage is infrastructure. Depend on a port instead.",
+                  "sessionStorage": "Storage is infrastructure. Depend on a port instead.",
+                  "window": "Domain and application code must not touch the browser.",
+                  "document": "Domain and application code must not touch the browser."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["apps/web/src/modules/*/application/**"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": [
+                      "react",
+                      "react-dom",
+                      "react-dom/*",
+                      "@tanstack/*",
+                      "radix-ui",
+                      "motion",
+                      "motion/*",
+                      "sonner",
+                      "react-hook-form",
+                      "@hookform/*",
+                      "@phosphor-icons/*",
+                      "@hashroute/api"
+                    ],
+                    "message": "Application code (use cases, ports) is plain TypeScript: no React, no HTTP SDK."
+                  },
+                  {
+                    "group": [
+                      "**/infrastructure",
+                      "**/infrastructure/**",
+                      "**/presentation",
+                      "**/presentation/**"
+                    ],
+                    "message": "Application depends on the domain and its own ports only. Adapters are injected."
+                  },
+                  {
+                    "group": ["@/app", "@/app/**", "@/routes/**", "@/shared/ui/**"],
+                    "message": "Application code must not know about the app shell or UI."
+                  },
+                  {
+                    "group": ["@/modules/*/**"],
+                    "message": "Import another module only through its public index: '@/modules/<name>'."
+                  }
+                ]
+              }
+            },
+            "noRestrictedGlobals": {
+              "level": "error",
+              "options": {
+                "deniedGlobals": {
+                  "fetch": "Domain and application code is pure. HTTP lives in infrastructure, through @hashroute/api.",
+                  "localStorage": "Storage is infrastructure. Depend on a port instead.",
+                  "sessionStorage": "Storage is infrastructure. Depend on a port instead.",
+                  "window": "Domain and application code must not touch the browser.",
+                  "document": "Domain and application code must not touch the browser."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["apps/web/src/modules/*/infrastructure/**"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": [
+                      "react",
+                      "react-dom",
+                      "react-dom/*",
+                      "@tanstack/*",
+                      "radix-ui",
+                      "motion",
+                      "motion/*",
+                      "sonner"
+                    ],
+                    "message": "Infrastructure adapters are plain TypeScript. React belongs in presentation."
+                  },
+                  {
+                    "group": ["**/presentation", "**/presentation/**"],
+                    "message": "Infrastructure implements application ports; it never imports presentation."
+                  },
+                  {
+                    "group": ["@/app", "@/app/**", "@/routes/**", "@/shared/ui/**"],
+                    "message": "Infrastructure must not know about the app shell or UI."
+                  },
+                  {
+                    "group": ["@hashroute/api/*"],
+                    "message": "Import @hashroute/api from its public entry only."
+                  },
+                  {
+                    "group": ["@/modules/*/**"],
+                    "message": "Import another module only through its public index: '@/modules/<name>'."
+                  }
+                ]
+              }
+            },
+            "noRestrictedGlobals": {
+              "level": "error",
+              "options": {
+                "deniedGlobals": {
+                  "fetch": "Never call fetch directly. HTTP goes through @hashroute/api in an infrastructure adapter."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["apps/web/src/modules/*/presentation/**"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": ["@hashroute/api", "@hashroute/api/*"],
+                    "message": "Presentation talks to application use cases, never to the HTTP SDK."
+                  },
+                  {
+                    "group": ["**/infrastructure", "**/infrastructure/**"],
+                    "message": "Presentation gets adapters injected through application ports, never imports them."
+                  },
+                  {
+                    "group": ["@/app", "@/app/**", "@/routes/**"],
+                    "message": "Modules must not import the app shell or routes."
+                  },
+                  {
+                    "group": ["@/modules/*/**"],
+                    "message": "Import another module only through its public index: '@/modules/<name>'."
+                  }
+                ]
+              }
+            },
+            "noRestrictedGlobals": {
+              "level": "error",
+              "options": {
+                "deniedGlobals": {
+                  "fetch": "Never call fetch directly. HTTP goes through @hashroute/api in an infrastructure adapter.",
+                  "localStorage": "Storage is infrastructure. Use a port.",
+                  "sessionStorage": "Storage is infrastructure. Use a port."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["apps/web/src/shared/kernel/**"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": [
+                      "react",
+                      "react-dom",
+                      "react-dom/*",
+                      "@tanstack/*",
+                      "radix-ui",
+                      "motion",
+                      "motion/*",
+                      "sonner",
+                      "react-hook-form",
+                      "@hookform/*",
+                      "@phosphor-icons/*",
+                      "@hashroute/api"
+                    ],
+                    "message": "The shared kernel is plain TypeScript shared by every domain."
+                  },
+                  {
+                    "group": [
+                      "@/app",
+                      "@/app/**",
+                      "@/routes/**",
+                      "@/modules",
+                      "@/modules/**",
+                      "@/shared/ui/**",
+                      "@/shared/lib/**"
+                    ],
+                    "message": "The shared kernel imports nothing from the app."
+                  }
+                ]
+              }
+            },
+            "noRestrictedGlobals": {
+              "level": "error",
+              "options": {
+                "deniedGlobals": {
+                  "fetch": "Domain and application code is pure. HTTP lives in infrastructure, through @hashroute/api.",
+                  "localStorage": "Storage is infrastructure. Depend on a port instead.",
+                  "sessionStorage": "Storage is infrastructure. Depend on a port instead.",
+                  "window": "Domain and application code must not touch the browser.",
+                  "document": "Domain and application code must not touch the browser."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["apps/web/src/shared/ui/**", "apps/web/src/shared/lib/**"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": ["@hashroute/api", "@hashroute/api/*", "@tanstack/react-query"],
+                    "message": "The design system knows nothing about data or the API."
+                  },
+                  {
+                    "group": ["@/app", "@/app/**", "@/routes/**", "@/modules", "@/modules/**"],
+                    "message": "The design system never imports product modules, the app shell or routes."
+                  }
+                ]
+              }
+            },
+            "noRestrictedGlobals": {
+              "level": "error",
+              "options": {
+                "deniedGlobals": {
+                  "fetch": "Never call fetch directly. HTTP goes through @hashroute/api in an infrastructure adapter."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["apps/web/src/routes/**"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": ["@hashroute/api", "@hashroute/api/*"],
+                    "message": "Routes render module screens; they never call the SDK."
+                  },
+                  {
+                    "group": ["@/modules/*/**"],
+                    "message": "Import another module only through its public index: '@/modules/<name>'."
+                  }
+                ]
+              }
+            },
+            "noRestrictedGlobals": {
+              "level": "error",
+              "options": {
+                "deniedGlobals": {
+                  "fetch": "Never call fetch directly. HTTP goes through @hashroute/api in an infrastructure adapter."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["apps/web/src/app/**"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": ["@hashroute/api/*"],
+                    "message": "Import @hashroute/api from its public entry only."
+                  },
+                  {
+                    "group": ["@/modules/*/**"],
+                    "message": "Import another module only through its public index: '@/modules/<name>'."
+                  }
+                ]
+              }
+            },
+            "noRestrictedGlobals": {
+              "level": "error",
+              "options": {
+                "deniedGlobals": {
+                  "fetch": "Never call fetch directly. HTTP goes through @hashroute/api in an infrastructure adapter."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["packages/api/**"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": [
+                      "react",
+                      "react-dom",
+                      "react-dom/*",
+                      "@tanstack/*",
+                      "radix-ui",
+                      "motion",
+                      "motion/*",
+                      "sonner",
+                      "react-hook-form",
+                      "@hookform/*",
+                      "@phosphor-icons/*"
+                    ],
+                    "message": "@hashroute/api is framework-free: no React, no TanStack, no UI libraries."
+                  },
+                  {
+                    "group": ["@/**", "@hashroute/web", "@hashroute/web/*"],
+                    "message": "The SDK must not import the app."
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}
