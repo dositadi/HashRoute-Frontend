@@ -1,6 +1,22 @@
 import { type ComponentProps, type ReactNode, useId } from "react";
 import { cn } from "@/shared/lib/cn";
 
+/** The text-input look, shared by Field and inputs laid out differently (e.g. an input beside a button). */
+export function inputStyles({
+  invalid = false,
+  trailing = false,
+}: {
+  invalid?: boolean;
+  trailing?: boolean;
+} = {}) {
+  return cn(
+    "h-12 w-full rounded-control border-2 bg-surface px-4 text-body text-ink",
+    "transition-colors duration-100 ease-hr placeholder:text-muted",
+    invalid ? "border-danger-fill" : "border-muted focus:border-ink",
+    trailing ? "pr-14" : null,
+  );
+}
+
 type FieldProps = ComponentProps<"input"> & {
   label: string;
   /** Shown under the input in danger colors; also sets aria-invalid. */
@@ -28,12 +44,7 @@ export function Field({ label, error, help, trailing, id, className, ...input }:
           id={inputId}
           aria-invalid={error ? true : undefined}
           aria-describedby={describedBy}
-          className={cn(
-            "h-12 w-full rounded-control border-2 bg-surface px-4 text-body text-ink",
-            "transition-colors duration-100 ease-hr placeholder:text-muted",
-            error ? "border-danger-fill" : "border-muted focus:border-ink",
-            trailing ? "pr-14" : null,
-          )}
+          className={inputStyles({ invalid: Boolean(error), trailing: Boolean(trailing) })}
           {...input}
         />
         {trailing ? <div className="absolute inset-y-0 right-1 flex items-center">{trailing}</div> : null}

@@ -1,11 +1,17 @@
 import { z } from "zod";
 
+const httpUrl = z.url({ protocol: /^https?$/ }).transform((url) => url.replace(/\/+$/, ""));
+
 // Validate build-time config once, at startup, so a bad .env fails loudly instead of at the first request.
 const EnvSchema = z.object({
-  VITE_API_URL: z
-    .url({ protocol: /^https?$/ })
-    .default("http://localhost:8080")
-    .transform((url) => url.replace(/\/+$/, "")),
+  VITE_API_URL: httpUrl.default("http://localhost:8080"),
+  /** Where short links live (the backend's PUBLIC_BASE_URL). Defaults to the API URL, like the backend. */
+  VITE_PUBLIC_BASE_URL: httpUrl.optional(),
 });
 
-export const env = EnvSchema.parse(import.meta.env);
+const parsed = EnvSchema.parse(import.meta.env);
+
+export const env = {
+  VITE_API_URL: parsed.VITE_API_URL,
+  VITE_PUBLIC_BASE_URL: parsed.VITE_PUBLIC_BASE_URL ?? parsed.VITE_API_URL,
+};

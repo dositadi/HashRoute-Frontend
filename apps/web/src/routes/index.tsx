@@ -1,21 +1,24 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { env } from "@/app/env";
+import { LandingScreen } from "@/modules/home";
 
 export const Route = createFileRoute("/")({
-  component: SetupCheck,
+  component: Home,
 });
 
-// Temporary page that proves the tokens, fonts and theme work. Replaced by the landing page.
-function SetupCheck() {
+function Home() {
+  const { auth } = Route.useRouteContext();
+  const navigate = useNavigate();
+  const signedIn = auth.isSignedIn();
+
   return (
-    <div className="mx-auto max-w-page px-4 py-24 md:px-6">
-      <p className="text-micro uppercase text-muted">Project set up</p>
-      <h1 className="mt-4 text-h1">
-        Long links. <span className="text-accent-text">Short</span> trips.
-      </h1>
-      <p className="mt-6 max-w-measure text-body-lg text-muted">
-        Tokens, theme and routing are wired. Next: the API client in{" "}
-        <code className="font-mono text-code">packages/api</code>.
-      </p>
-    </div>
+    <LandingScreen
+      signedIn={signedIn}
+      shortLinkBase={env.VITE_PUBLIC_BASE_URL}
+      // Signed out: create an account first, and keep the pasted URL in ?url= so it isn't lost.
+      onShorten={(url) =>
+        navigate(signedIn ? { to: "/app", search: { url } } : { to: "/register", search: { url } })
+      }
+    />
   );
 }

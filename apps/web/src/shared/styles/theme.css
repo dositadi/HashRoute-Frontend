@@ -65,6 +65,7 @@
   --radius-card: 16px;
   --radius-panel: 24px;
   --radius-sheet: 40px;
+  --radius-sheet-sm: 32px; /* sheets on mobile */
   --radius-pill: 9999px;
 
   /* max-w-page and max-w-measure. Not "max": Tailwind already uses max-w-max for max-content. */

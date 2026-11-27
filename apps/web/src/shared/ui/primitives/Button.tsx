@@ -2,7 +2,8 @@ import { cva, type VariantProps } from "class-variance-authority";
 import type { ComponentProps } from "react";
 import { cn } from "@/shared/lib/cn";
 
-const button = cva(
+/** Also used to style links that look like buttons (`<Link className={buttonStyles(...)}>`). */
+export const buttonStyles = cva(
   [
     "inline-flex h-11 items-center justify-center gap-2 rounded-control px-5 text-label",
     "transition-colors duration-100 ease-hr select-none",
@@ -28,7 +29,7 @@ const button = cva(
 );
 
 type ButtonProps = ComponentProps<"button"> &
-  VariantProps<typeof button> & {
+  VariantProps<typeof buttonStyles> & {
     /** While true the button stays in place, disables, and shows `pendingLabel` ("Signing in…"). */
     pending?: boolean;
     pendingLabel?: string;
@@ -50,7 +51,7 @@ export function Button({
       type={type}
       disabled={disabled || pending}
       aria-busy={pending || undefined}
-      className={cn(button({ variant, block }), className)}
+      className={cn(buttonStyles({ variant, block }), className)}
       {...props}
     >
       {pending && pendingLabel ? pendingLabel : children}
