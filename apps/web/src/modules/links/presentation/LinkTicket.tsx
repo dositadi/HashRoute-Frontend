@@ -1,9 +1,10 @@
-import { CheckIcon, CopyIcon, GlobeSimpleIcon } from "@phosphor-icons/react";
-import { useEffect, useState } from "react";
+import { GlobeSimpleIcon } from "@phosphor-icons/react";
+import { type ReactNode, useState } from "react";
 import { cn } from "@/shared/lib/cn";
 import { faviconUrl, middleTruncate, withoutScheme } from "@/shared/lib/url-display";
 import { StatusChip } from "@/shared/ui/primitives/StatusChip";
 import type { Link } from "../domain/link";
+import { CopyButton } from "./CopyButton";
 
 const created = new Intl.DateTimeFormat(undefined, { dateStyle: "medium" });
 
@@ -11,11 +12,13 @@ type LinkTicketProps = {
   link: Link;
   /** On a ColorPanel: gets the float shadow. */
   floating?: boolean;
+  /** A row of actions under a hairline (e.g. "Details", "Deactivate"). */
+  actions?: ReactNode;
   className?: string;
 };
 
 /** The hero object: one short link, ready to copy. */
-export function LinkTicket({ link, floating = false, className }: LinkTicketProps) {
+export function LinkTicket({ link, floating = false, actions, className }: LinkTicketProps) {
   const active = link.status === "active";
   const statusWord = active ? "Active" : "Expired";
   const original = withoutScheme(link.originalUrl);
@@ -49,53 +52,20 @@ export function LinkTicket({ link, floating = false, className }: LinkTicketProp
         </span>
       </div>
       <p className="mt-1 text-small text-muted">Created {created.format(link.createdAt)}</p>
+
+      {actions ? (
+        <div className="mt-4 -mb-2 flex flex-wrap items-center gap-2 border-t border-stroke pt-2">
+          {actions}
+        </div>
+      ) : null}
     </article>
   );
 }
 
-function CopyButton({ text }: { text: string }) {
-  const [copied, setCopied] = useState(false);
-
-  useEffect(() => {
-    if (!copied) return;
-    const timer = setTimeout(() => setCopied(false), 1500);
-    return () => clearTimeout(timer);
-  }, [copied]);
-
-  async function copy() {
-    try {
-      await navigator.clipboard.writeText(text);
-      setCopied(true);
-    } catch {
-      // Clipboard blocked (permissions, insecure context): the URL is still selectable text.
-    }
-  }
-
-  const Icon = copied ? CheckIcon : CopyIcon;
-  return (
-    <>
-      <button
-        type="button"
-        onClick={copy}
-        aria-label="Copy short link"
-        className={cn(
-          "inline-flex size-11 shrink-0 items-center justify-center rounded-control transition-colors duration-100 ease-hr",
-          copied ? "bg-active-bg text-active-fg" : "text-ink-2 hover:bg-sunken",
-        )}
-      >
-        <Icon aria-hidden className="size-5" weight={copied ? "bold" : "regular"} />
-      </button>
-      <span aria-live="polite" className="sr-only">
-        {copied ? "Copied" : ""}
-      </span>
-    </>
-  );
-}
-
-function Favicon({ url }: { url: string }) {
+export function Favicon({ url, className }: { url: string; className?: string }) {
   const src = faviconUrl(url);
   const [failed, setFailed] = useState(false);
-  if (!src || failed) return <GlobeSimpleIcon aria-hidden className="size-4 shrink-0" />;
+  if (!src || failed) return <GlobeSimpleIcon aria-hidden className={cn("size-4 shrink-0", className)} />;
   return (
     <img
       src={src}
@@ -105,7 +75,7 @@ function Favicon({ url }: { url: string }) {
       loading="lazy"
       referrerPolicy="no-referrer"
       onError={() => setFailed(true)}
-      className="size-4 shrink-0 rounded-tick"
+      className={cn("size-4 shrink-0 rounded-tick", className)}
     />
   );
 }

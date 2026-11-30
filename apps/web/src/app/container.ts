@@ -1,5 +1,6 @@
 import { createClient } from "@hashroute/api";
 import { createAuthUseCases, createBrowserSessionStore, createHttpAuthGateway } from "@/modules/auth";
+import { createHttpLinkRepository, createLinksUseCases } from "@/modules/links";
 import { env } from "./env";
 
 /**
@@ -17,9 +18,11 @@ export function createContainer() {
   });
 
   const auth = createAuthUseCases({ gateway: createHttpAuthGateway(api), session: session.sessionStore });
+  const links = createLinksUseCases({ repository: createHttpLinkRepository(api) });
 
   return {
     auth,
+    links,
     /** Set once the router exists (it needs the container first). */
     onSessionExpired(handler: () => void) {
       handleSessionExpired = handler;

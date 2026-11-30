@@ -39,6 +39,8 @@
   --panel-teal: #06b1a0;
   --shadow-float-color: rgba(10, 8, 16, 0.04);
   --shadow-card-color: rgba(10, 8, 16, 0.06);
+  /* Behind dialogs: dims the page so the dialog is the one thing to look at. */
+  --scrim: rgba(10, 8, 16, 0.4);
 
   /* Illustration only (EdgeCollage). Follows the Cover: violet + lavender + ink blocks, small teal/coral signals. */
   --art-violet: #6e56ff;
@@ -72,6 +74,7 @@
   --attention-bg: #2d2210;
   --attention-fg: #fede9b;
   --shadow-card-color: transparent;
+  --scrim: rgba(0, 0, 0, 0.6);
   --art-lavender: #4d3a70;
   --art-mist: #231a45;
   --art-ink: #2c2738;
@@ -101,6 +104,7 @@
     --attention-bg: #2d2210;
     --attention-fg: #fede9b;
     --shadow-card-color: transparent;
+    --scrim: rgba(0, 0, 0, 0.6);
     --art-lavender: #4d3a70;
     --art-mist: #231a45;
     --art-ink: #2c2738;

@@ -1,7 +1,7 @@
 # HashRoute Frontend
 
 Web app for HashRoute, a URL shortener. React 19 + TypeScript + Vite,
-organised with domain-driven design. Rules for contributors and agents: [AGENTS.md](AGENTS.md).
+organised with domain-driven design (layers and import rules: [`apps/web/src/modules/README.md`](apps/web/src/modules/README.md)).
 
 ## Setup
 

@@ -1,5 +1,6 @@
 import { createRootRouteWithContext, Outlet } from "@tanstack/react-router";
 import type { RouterContext } from "@/app/router";
+import { Toaster } from "@/shared/ui/patterns/Toaster";
 
 export const Route = createRootRouteWithContext<RouterContext>()({
   component: RootLayout,
@@ -17,6 +18,7 @@ function RootLayout() {
       <main id="main" className="min-h-dvh">
         <Outlet />
       </main>
+      <Toaster />
     </>
   );
 }

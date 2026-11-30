@@ -1,12 +1,14 @@
 import type { QueryClient } from "@tanstack/react-query";
 import { createRouter } from "@tanstack/react-router";
 import type { AuthUseCases } from "@/modules/auth";
+import type { LinksUseCases } from "@/modules/links";
 import { routeTree } from "@/routeTree.gen";
 import { RouteError } from "./RouteError";
 
 export type RouterContext = {
   queryClient: QueryClient;
   auth: AuthUseCases;
+  links: LinksUseCases;
 };
 
 export function createAppRouter(context: RouterContext) {

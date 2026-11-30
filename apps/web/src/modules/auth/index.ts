@@ -9,7 +9,7 @@ export { createBrowserSessionStore } from "./infrastructure/browser-session-stor
 export { createHttpAuthGateway } from "./infrastructure/http-auth-gateway";
 
 // UI
-export { AccountPreview } from "./presentation/AccountPreview";
+export { AccountScreen } from "./presentation/AccountScreen";
 export { AuthProvider, useAuth } from "./presentation/auth-context";
 export { authKeys, meQueryOptions, useSignOut } from "./presentation/queries";
 export { RegisterScreen } from "./presentation/RegisterScreen";

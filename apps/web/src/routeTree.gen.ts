@@ -14,6 +14,9 @@ import { Route as AppRouteImport } from './routes/app'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as RegisterRouteImport } from './routes/register'
 import { Route as AppIndexRouteImport } from './routes/app/index'
+import { Route as AppAccountRouteImport } from './routes/app/account'
+import { Route as AppLinksIndexRouteImport } from './routes/app/links/index'
+import { Route as AppLinksIdRouteImport } from './routes/app/links/$id'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -40,19 +43,40 @@ const AppIndexRoute = AppIndexRouteImport.update({
   path: '/',
   getParentRoute: () => AppRoute,
 } as any)
+const AppAccountRoute = AppAccountRouteImport.update({
+  id: '/account',
+  path: '/account',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppLinksIndexRoute = AppLinksIndexRouteImport.update({
+  id: '/links/',
+  path: '/links/',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppLinksIdRoute = AppLinksIdRouteImport.update({
+  id: '/links/$id',
+  path: '/links/$id',
+  getParentRoute: () => AppRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/app': typeof AppRouteWithChildren
   '/login': typeof LoginRoute
   '/register': typeof RegisterRoute
+  '/app/account': typeof AppAccountRoute
   '/app/': typeof AppIndexRoute
+  '/app/links/$id': typeof AppLinksIdRoute
+  '/app/links/': typeof AppLinksIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/login': typeof LoginRoute
   '/register': typeof RegisterRoute
+  '/app/account': typeof AppAccountRoute
   '/app': typeof AppIndexRoute
+  '/app/links/$id': typeof AppLinksIdRoute
+  '/app/links': typeof AppLinksIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -60,14 +84,41 @@ export interface FileRoutesById {
   '/app': typeof AppRouteWithChildren
   '/login': typeof LoginRoute
   '/register': typeof RegisterRoute
+  '/app/account': typeof AppAccountRoute
   '/app/': typeof AppIndexRoute
+  '/app/links/$id': typeof AppLinksIdRoute
+  '/app/links/': typeof AppLinksIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/app' | '/login' | '/register' | '/app/'
+  fullPaths:
+    | '/'
+    | '/app'
+    | '/login'
+    | '/register'
+    | '/app/account'
+    | '/app/'
+    | '/app/links/$id'
+    | '/app/links/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/login' | '/register' | '/app'
-  id: '__root__' | '/' | '/app' | '/login' | '/register' | '/app/'
+  to:
+    | '/'
+    | '/login'
+    | '/register'
+    | '/app/account'
+    | '/app'
+    | '/app/links/$id'
+    | '/app/links'
+  id:
+    | '__root__'
+    | '/'
+    | '/app'
+    | '/login'
+    | '/register'
+    | '/app/account'
+    | '/app/'
+    | '/app/links/$id'
+    | '/app/links/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -114,15 +165,42 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppIndexRouteImport
       parentRoute: typeof AppRoute
     }
+    '/app/account': {
+      id: '/app/account'
+      path: '/account'
+      fullPath: '/app/account'
+      preLoaderRoute: typeof AppAccountRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/links/': {
+      id: '/app/links/'
+      path: '/links'
+      fullPath: '/app/links/'
+      preLoaderRoute: typeof AppLinksIndexRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/links/$id': {
+      id: '/app/links/$id'
+      path: '/links/$id'
+      fullPath: '/app/links/$id'
+      preLoaderRoute: typeof AppLinksIdRouteImport
+      parentRoute: typeof AppRoute
+    }
   }
 }
 
 interface AppRouteChildren {
+  AppAccountRoute: typeof AppAccountRoute
   AppIndexRoute: typeof AppIndexRoute
+  AppLinksIdRoute: typeof AppLinksIdRoute
+  AppLinksIndexRoute: typeof AppLinksIndexRoute
 }
 
 const AppRouteChildren: AppRouteChildren = {
+  AppAccountRoute: AppAccountRoute,
   AppIndexRoute: AppIndexRoute,
+  AppLinksIdRoute: AppLinksIdRoute,
+  AppLinksIndexRoute: AppLinksIndexRoute,
 }
 
 const AppRouteWithChildren = AppRoute._addFileChildren(AppRouteChildren)

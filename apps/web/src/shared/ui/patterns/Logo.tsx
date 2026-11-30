@@ -1,7 +1,7 @@
 import { cn } from "@/shared/lib/cn";
 
 /** The HashRoute mark (a # in a violet tile) and wordmark. Decorative mark; the text is the name. */
-export function Logo({ className }: { className?: string }) {
+export function Logo({ className, compact = false }: { className?: string; compact?: boolean }) {
   return (
     <span className={cn("inline-flex items-center gap-3 text-h3 text-ink", className)}>
       <svg viewBox="0 0 32 32" aria-hidden className="size-8 shrink-0">
@@ -14,7 +14,8 @@ export function Logo({ className }: { className?: string }) {
           fill="none"
         />
       </svg>
-      <span>HashRoute</span>
+      {/* compact: the wordmark gives way to navigation on phones; the mark stays. */}
+      <span className={cn(compact ? "sr-only sm:not-sr-only" : null)}>HashRoute</span>
     </span>
   );
 }

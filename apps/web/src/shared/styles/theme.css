@@ -43,6 +43,7 @@
   --color-art-mist: var(--art-mist);
   --color-art-ink: var(--art-ink);
   --color-art-paper: var(--art-paper);
+  --color-scrim: var(--scrim);
   --color-transparent: transparent;
   --color-current: currentColor;
 
@@ -89,6 +90,19 @@
     }
     to {
       opacity: 1;
+    }
+  }
+
+  /* Dialogs: fade + 4px rise, 200ms (§7). */
+  --animate-dialog-in: dialog-in 200ms var(--ease-hr);
+  @keyframes dialog-in {
+    from {
+      opacity: 0;
+      transform: translateY(4px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
     }
   }
 

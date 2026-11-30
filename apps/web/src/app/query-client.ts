@@ -1,11 +1,12 @@
 import { isApiError } from "@hashroute/api";
 import { QueryClient } from "@tanstack/react-query";
 import { isAuthError } from "@/modules/auth";
+import { isLinkError } from "@/modules/links";
 
 /** Only retry what can heal by itself: offline, timeouts, service down. Never a 4xx. */
 function isTransient(error: unknown): boolean {
   if (isApiError(error)) return error.isTransient;
-  if (isAuthError(error)) return error.kind === "unavailable";
+  if (isLinkError(error) || isAuthError(error)) return error.kind === "unavailable";
   return false;
 }
 

@@ -12,4 +12,4 @@ One folder per bounded context, mirroring the backend (`auth`, `routehasher` →
 ```
 
 Dependencies point inward: presentation → application → domain ← infrastructure.
-`biome.json` enforces this; `npm run lint` fails on a wrong import. Full rules: AGENTS.md §2.
+`biome.json` enforces this; `npm run lint` fails on a wrong import.
