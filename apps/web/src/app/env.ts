@@ -4,7 +4,7 @@ const httpUrl = z.url({ protocol: /^https?$/ }).transform((url) => url.replace(/
 
 // Validate build-time config once, at startup, so a bad .env fails loudly instead of at the first request.
 const EnvSchema = z.object({
-  VITE_API_URL: httpUrl.default("http://localhost:8080"),
+  VITE_API_URL: httpUrl.default("https://hashroute.onrender.com"),
   /** Where short links live (the backend's PUBLIC_BASE_URL). Defaults to the API URL, like the backend. */
   VITE_PUBLIC_BASE_URL: httpUrl.optional(),
 });

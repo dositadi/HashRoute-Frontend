@@ -14,7 +14,7 @@ import type {
 } from "./types";
 
 export type ClientOptions = {
-  /** API origin without a trailing slash, e.g. http://localhost:8080 */
+  /** API origin without a trailing slash, e.g. https://hashroute.onrender.com */
   baseUrl: string;
   tokens: TokenStore;
   /** Called once a signed-in session can't be recovered (refresh failed, or a 401 other than token_expired). */

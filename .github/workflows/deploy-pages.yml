@@ -1,0 +1,79 @@
+# Builds the web app and publishes it to GitHub Pages:
+# https://dositadi.github.io/HashRoute-Frontend/
+#
+# One-time setup in the repo on GitHub:
+#   Settings → Pages → Build and deployment → Source: "GitHub Actions".
+# Optional:
+#   Settings → Secrets and variables → Actions → Variables → VITE_API_URL  (defaults to the Render API)
+#   Settings → Secrets and variables → Actions → Secrets   → NOHEMI_FONT_URL (private link to Nohemi-VF.woff2;
+#     the font may not be committed, see the rules §4.1. Without it the site uses the fallback font.)
+
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch: # a "Run workflow" button in the Actions tab
+
+# The minimum the deploy needs: read the code, write to Pages, prove who we are (OIDC).
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# One deploy at a time. A newer push cancels a queued one but never a deploy that is already running.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+          cache: npm
+
+      - run: npm ci
+
+      # Same gates as local "done": a broken build never reaches the site.
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm test
+
+      - name: Fetch the Nohemi font (optional)
+        env:
+          NOHEMI_FONT_URL: ${{ secrets.NOHEMI_FONT_URL }}
+        if: ${{ env.NOHEMI_FONT_URL != '' }}
+        run: curl --fail --silent --show-error --location "$NOHEMI_FONT_URL" -o apps/web/public/fonts/Nohemi-VF.woff2
+
+      # configure-pages reports the site's path ("/HashRoute-Frontend"), so a rename or custom domain just works.
+      - id: pages
+        uses: actions/configure-pages@v6
+
+      - name: Build
+        env:
+          BASE_PATH: ${{ steps.pages.outputs.base_path }}/
+          VITE_API_URL: ${{ vars.VITE_API_URL || 'https://hashroute.onrender.com' }}
+        run: npm run build
+
+      # Pages has no rewrites: a direct visit to /HashRoute-Frontend/app/links finds no file and gets 404.html.
+      # Making 404.html the app itself lets the router take over and show the right page.
+      - run: cp apps/web/dist/index.html apps/web/dist/404.html
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: apps/web/dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

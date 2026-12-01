@@ -15,6 +15,8 @@ export function createAppRouter(context: RouterContext) {
   return createRouter({
     routeTree,
     context,
+    // Same as Vite's `base`: "/" in dev, "/HashRoute-Frontend/" on GitHub Pages. Routes stay written as "/app".
+    basepath: import.meta.env.BASE_URL,
     defaultPreload: "intent",
     // Loaders read from TanStack Query's cache, so the router's own cache is not needed.
     defaultPreloadStaleTime: 0,
